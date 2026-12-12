@@ -83,6 +83,18 @@ The program execution results will appear in the IntelliJ IDEA Run console.
 The output is organised into five sections corresponding to the five assignment tasks.
 
 ## Output
+### Task 1
+<img width="524" height="878" alt="image" src="https://github.com/user-attachments/assets/adf39314-07d6-460f-8810-035bcc48c275" />
+<img width="546" height="728" alt="image" src="https://github.com/user-attachments/assets/b8f002cd-d29b-4d01-bab9-e06d27488c76" />
+
+### Task 2
+
+### Task 3
+
+
+### Task 4
+
+### Task 5
 
 
 ## Repository
