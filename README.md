@@ -88,8 +88,12 @@ The output is organised into five sections corresponding to the five assignment 
 <img width="546" height="728" alt="image" src="https://github.com/user-attachments/assets/b8f002cd-d29b-4d01-bab9-e06d27488c76" />
 
 ### Task 2
+<img width="550" height="418" alt="image" src="https://github.com/user-attachments/assets/1b21bc60-cfd5-4d0f-be50-29053324895d" />
 
 ### Task 3
+<img width="526" height="879" alt="image" src="https://github.com/user-attachments/assets/7fd7c92a-d951-48f6-9c68-306fb50dccde" />
+<br>
+<img width="388" height="830" alt="image" src="https://github.com/user-attachments/assets/f4d10405-cf4f-47c3-81f1-ad559ecf2da1" />
 
 
 ### Task 4
