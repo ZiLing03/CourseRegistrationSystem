@@ -1,7 +1,7 @@
-## Student Info
+# STIWK3014 Real-Time Programming Individual Assignment. 
+### Student Info :
 Name: LEE ZI LING <br>
 Matric Number:  303885
-
 # University Course Registration System Using Concurrent Collections and Parallel Streams
 
 ## Project Overview
@@ -81,6 +81,9 @@ git clone https://github.com/ZiLing03/CourseRegistrationSystem.git
 The program execution results will appear in the IntelliJ IDEA Run console.
 
 The output is organised into five sections corresponding to the five assignment tasks.
+
+## Output
+
 
 ## Repository
 
