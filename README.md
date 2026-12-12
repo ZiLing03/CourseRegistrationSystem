@@ -33,6 +33,35 @@ The implementation focuses on using thread-safe data structures to support concu
 | Task 4 | Concurrent Queue | Uses `ConcurrentLinkedQueue` to manage registration requests. Demonstrates adding requests, viewing the first request, and processing requests in First-In, First-Out (FIFO) order until the queue is empty. |
 | Task 5 | Parallel Stream Analysis | Uses `parallelStream()` to analyse student registration records. Counts the number of students registered for each course, identifies the most popular course, and displays the thread names involved in parallel processing. |
 
+## Output
+### Task 1
+<p align="center">
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/adf39314-07d6-460f-8810-035bcc48c275" />
+<img width="400"  alt="image" src="https://github.com/user-attachments/assets/b8f002cd-d29b-4d01-bab9-e06d27488c76" />
+</p>
+
+### Task 2
+<p align="center">
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/1b21bc60-cfd5-4d0f-be50-29053324895d" />
+</p>
+
+### Task 3
+<p align="center">
+<img width="400"  alt="image" src="https://github.com/user-attachments/assets/7fd7c92a-d951-48f6-9c68-306fb50dccde" />
+<img width="300"  alt="image" src="https://github.com/user-attachments/assets/f4d10405-cf4f-47c3-81f1-ad559ecf2da1" />
+</p>
+
+### Task 4
+<p align="center">
+<img width="400"  alt="image" src="https://github.com/user-attachments/assets/8ac2578b-1eb4-4ca1-aa28-98950819a0d8" />
+</p>
+
+### Task 5
+<p align="center">
+<img width="400"  alt="image" src="https://github.com/user-attachments/assets/d1ae83b1-9aae-482e-9f83-db11d07c43b9" />
+<img width="400"  alt="image" src="https://github.com/user-attachments/assets/64bb297b-85da-443b-9d90-4085cf97d905" />
+</p>
+
 ## Project Structure
 
 ```text
@@ -81,26 +110,6 @@ git clone https://github.com/ZiLing03/CourseRegistrationSystem.git
 The program execution results will appear in the IntelliJ IDEA Run console.
 
 The output is organised into five sections corresponding to the five assignment tasks.
-
-## Output
-### Task 1
-<img width="524" height="878" alt="image" src="https://github.com/user-attachments/assets/adf39314-07d6-460f-8810-035bcc48c275" />
-<img width="546" height="728" alt="image" src="https://github.com/user-attachments/assets/b8f002cd-d29b-4d01-bab9-e06d27488c76" />
-
-### Task 2
-<img width="550" height="418" alt="image" src="https://github.com/user-attachments/assets/1b21bc60-cfd5-4d0f-be50-29053324895d" />
-
-### Task 3
-<img width="526" height="879" alt="image" src="https://github.com/user-attachments/assets/7fd7c92a-d951-48f6-9c68-306fb50dccde" />
-<br>
-<img width="388" height="830" alt="image" src="https://github.com/user-attachments/assets/f4d10405-cf4f-47c3-81f1-ad559ecf2da1" />
-
-### Task 4
-<img width="701" height="448" alt="image" src="https://github.com/user-attachments/assets/8ac2578b-1eb4-4ca1-aa28-98950819a0d8" />
-
-### Task 5
-<img width="757" height="879" alt="image" src="https://github.com/user-attachments/assets/d1ae83b1-9aae-482e-9f83-db11d07c43b9" />
-<img width="742" height="884" alt="image" src="https://github.com/user-attachments/assets/64bb297b-85da-443b-9d90-4085cf97d905" />
 
 
 ## Repository
