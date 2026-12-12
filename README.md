@@ -55,7 +55,7 @@ Follow these steps to run the project:
 Open your terminal and execute:
 
 ```bash
-git clone https://github.com/ZiLing03/STIWK3014-Individual-Assignment.git
+git clone https://github.com/ZiLing03/CourseRegistrationSystem.git
 ```
 
 ### 2. Open the Project in IntelliJ IDEA
@@ -84,5 +84,5 @@ The output is organised into five sections corresponding to the five assignment 
 
 ## Repository
 
-GitHub: [STIWK3014 Individual Assignment](https://github.com/ZiLing03/STIWK3014-Individual-Assignment)
+GitHub: https://github.com/ZiLing03/CourseRegistrationSystem.git
 
