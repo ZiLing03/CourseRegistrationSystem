@@ -1,76 +1,17 @@
-import java.util.*;
-import java.util.concurrent.*;
-import java.util.concurrent.atomic.LongAdder;
+import java.util.Set;
+import java.util.Map;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentLinkedQueue;
 
 public class CourseRegistrationSystem {
 
-    // Registration record class
-    static class Registration {
-        String studentId;
-        String courseCode;
-
-        Registration(String studentId, String courseCode) {
-            this.studentId = studentId;
-            this.courseCode = courseCode;
-        }
-
-        @Override
-        public boolean equals(Object obj) {
-            if (this == obj) return true;
-
-            if (!(obj instanceof Registration)) return false;
-
-            Registration other = (Registration) obj;
-
-            return studentId.equals(other.studentId)
-                    && courseCode.equals(other.courseCode);
-        }
-
-        @Override
-        public int hashCode() {
-            return Objects.hash(studentId, courseCode);
-        }
-
-        @Override
-        public String toString() {
-            return "Student ID: " + studentId
-                    + " | Course Code: " + courseCode;
-        }
-    }
-
-    // Task 1: Concurrent List
-    static CopyOnWriteArrayList<Registration> registrationList =
-            new CopyOnWriteArrayList<>();
-
-    // Task 2: Concurrent Set
-    static Set<String> courseSet =
-            ConcurrentHashMap.newKeySet();
-
-    // Task 3: Concurrent Map
-    static ConcurrentHashMap<String, String> studentCourseMap =
-            new ConcurrentHashMap<>();
-
-    // Task 4: Concurrent Queue
-    static ConcurrentLinkedQueue<String> registrationQueue =
-            new ConcurrentLinkedQueue<>();
-
     public static void main(String[] args) {
 
-        createRegistrationData();
+        // TASK 1: CONCURRENT LIST
+        System.out.println("\n========== TASK 1: CONCURRENT LIST ==========");
 
-        task1ConcurrentList();
-
-        task2ConcurrentSet();
-
-        task3ConcurrentMap();
-
-        task4ConcurrentQueue();
-
-        task5ParallelStream();
-    }
-
-    // Create 50 registration records
-    public static void createRegistrationData() {
+        CopyOnWriteArrayList<String> registrationList = new CopyOnWriteArrayList<>();
 
         String[] courses = {
                 "STIWK3014",
@@ -80,10 +21,12 @@ public class CourseRegistrationSystem {
                 "STID1103"
         };
 
-        for (int i = 1; i <= 50; i++) {
+        // Create 50 registration records
+        int i = 1;
 
-            String studentId =
-                    String.format("S%04d", 1000 + i);
+        while (i <= 50) {
+
+            String studentId = String.format("S%04d", 1000 + i);
 
             String courseCode;
 
@@ -99,72 +42,44 @@ public class CourseRegistrationSystem {
                 courseCode = courses[4];
             }
 
-            Registration registration =
-                    new Registration(studentId, courseCode);
+            String registration = studentId + " - " + courseCode;
 
             registrationList.add(registration);
 
-            studentCourseMap.put(studentId, courseCode);
+            i++;
         }
-
-        // Add registration requests
-        for (int i = 1; i <= 8; i++) {
-            registrationQueue.offer(
-                    "Request-" + i +
-                            ": Student S" + (1100 + i) +
-                            " requests course registration"
-            );
-        }
-    }
-
-    // ==========================================
-    // TASK 1: CONCURRENT LIST
-    // ==========================================
-
-    public static void task1ConcurrentList() {
-
-        System.out.println("\n========== TASK 1: CONCURRENT LIST ==========");
 
         // Display all registration records
         System.out.println("\nAll Registration Records:");
 
-        for (Registration registration : registrationList) {
+        for (String registration : registrationList) {
             System.out.println(registration);
         }
 
         // Display total registration requests
-        System.out.println("\nTotal Registration Requests: "
-                + registrationList.size());
+        System.out.println("\nTotal Registration Requests: " + registrationList.size());
 
         // Check whether a specific registration exists
-        Registration target =
-                new Registration("S1001", "STIWK3014");
+        String searchRegistration = "S1001 - STIWK3014";
 
-        System.out.println("Registration Exists: "
-                + registrationList.contains(target));
+        System.out.println("Registration Exists: " + registrationList.contains(searchRegistration));
 
         // Check whether a specific course exists
         String searchCourse = "STIWK3014";
 
         boolean courseExists = registrationList.stream()
-                .anyMatch(r ->
-                        r.courseCode.equals(searchCourse));
+                .anyMatch(registration -> registration.contains(searchCourse));
 
-        System.out.println("Course " + searchCourse
-                + " Exists: " + courseExists);
+        System.out.println("Course " + searchCourse + " Exists: " + courseExists);
 
         // Retrieve registration at index 10
-        System.out.println("Registration at Index 10: "
-                + registrationList.get(10));
-    }
+        System.out.println("Registration at Index 10: " + registrationList.get(10));
 
-    // ==========================================
-    // TASK 2: CONCURRENT SET
-    // ==========================================
 
-    public static void task2ConcurrentSet() {
-
+        // TASK 2: CONCURRENT SET
         System.out.println("\n========== TASK 2: CONCURRENT SET ==========");
+
+        Set<String> courseSet = ConcurrentHashMap.newKeySet();
 
         // Add course codes
         courseSet.add("STIWK3014");
@@ -188,85 +103,97 @@ public class CourseRegistrationSystem {
         }
 
         // Check whether course exists
-        System.out.println("\nDoes STQS1013 Exist? "
-                + courseSet.contains("STQS1013"));
+        System.out.println("\nDoes STQS1013 Exist? " + courseSet.contains("STQS1013"));
 
         // Remove a course code
-        System.out.println("Removing STID1103: "
-                + courseSet.remove("STID1103"));
+        System.out.println("Removing STID1103: " + courseSet.remove("STID1103"));
 
         // Display total unique courses
-        System.out.println("Total Unique Courses: "
-                + courseSet.size());
-    }
+        System.out.println("Total Unique Courses: " + courseSet.size());
 
-    // ==========================================
-    // TASK 3: CONCURRENT MAP
-    // ==========================================
 
-    public static void task3ConcurrentMap() {
-
+        // TASK 3: CONCURRENT MAP
         System.out.println("\n========== TASK 3: CONCURRENT MAP ==========");
 
-        // Display total records
-        System.out.println("\nTotal Student Records: "
-                + studentCourseMap.size());
+        ConcurrentHashMap<String, String> studentCourseMap = new ConcurrentHashMap<>();
+
+        // Create 50 student registration records
+        int c = 1;
+
+        while (c <= 50) {
+
+            String studentId = String.format("S%04d", 1000 + c);
+            String courseCode;
+
+            if (c <= 15) {
+                courseCode = courses[0];
+            } else if (c <= 27) {
+                courseCode = courses[1];
+            } else if (c <= 37) {
+                courseCode = courses[2];
+            } else if (c <= 44) {
+                courseCode = courses[3];
+            } else {
+                courseCode = courses[4];
+            }
+
+            studentCourseMap.put(studentId, courseCode);
+            c++;
+        }
+
+        // Display total student records
+        System.out.println("\nTotal Student Records: " + studentCourseMap.size());
 
         // Retrieve course registered by a student
         String studentId = "S1001";
 
-        System.out.println("Course Registered by "
-                + studentId + ": "
-                + studentCourseMap.get(studentId));
+        System.out.println("Course Registered by " + studentId + ": " + studentCourseMap.get(studentId));
 
         // Update course registration
         String updateStudent = "S1002";
 
-        System.out.println("\nUpdating Course for "
-                + updateStudent);
+        String oldCourse = studentCourseMap.get(updateStudent);
 
-        String oldCourse =
-                studentCourseMap.get(updateStudent);
+        studentCourseMap.replace(updateStudent, "STQS1013");
 
-        studentCourseMap.replace(
-                updateStudent,
-                "STQS1013"
-        );
-
+        System.out.println("\nUpdating Course for " + updateStudent);
         System.out.println("Old Course: " + oldCourse);
-
-        System.out.println("New Course: "
-                + studentCourseMap.get(updateStudent));
+        System.out.println("New Course: " + studentCourseMap.get(updateStudent));
 
         // Check whether student ID exists
-        System.out.println("\nDoes S1005 Exist? "
-                + studentCourseMap.containsKey("S1005"));
+        System.out.println("\nDoes S1005 Exist? " + studentCourseMap.containsKey("S1005"));
 
         // Remove student registration
-        System.out.println("Removing S1050: "
-                + studentCourseMap.remove("S1050"));
+        System.out.println("Removing S1050: " + studentCourseMap.remove("S1050"));
 
-        // Display all registrations
+        // Display all student registrations
         System.out.println("\nAll Student Registrations:");
 
-        studentCourseMap.forEach((id, course) ->
-                System.out.println(id + " -> " + course));
-    }
+        for (Map.Entry<String, String> entry : studentCourseMap.entrySet()) {
+            System.out.println(entry.getKey() + " -> " + entry.getValue());
+        }
 
-    // ==========================================
-    // TASK 4: CONCURRENT QUEUE
-    // ==========================================
 
-    public static void task4ConcurrentQueue() {
-
+        // TASK 4: CONCURRENT QUEUE
         System.out.println("\n========== TASK 4: CONCURRENT QUEUE ==========");
+
+        ConcurrentLinkedQueue<String> registrationQueue = new ConcurrentLinkedQueue<>();
+
+        // Add registration requests
+        int q = 1;
+
+        while (q <= 8) {
+
+            registrationQueue.offer("Request-" + q + ": Student S" + (1100 + q) + " requests course registration");
+
+            q++;
+        }
 
         // Display first waiting request
         System.out.println("\nFirst Request Waiting:");
-
         System.out.println(registrationQueue.peek());
 
-        // Process requests one by one
+        // Process registration requests one by one
         System.out.println("\nProcessing Registration Requests:");
 
         while (!registrationQueue.isEmpty()) {
@@ -279,33 +206,24 @@ public class CourseRegistrationSystem {
         }
 
         // Check whether queue is empty
-        System.out.println("\nIs Queue Empty? "
-                + registrationQueue.isEmpty());
-    }
+        System.out.println("\nIs Queue Empty? " + registrationQueue.isEmpty());
 
-    // ==========================================
-    // TASK 5: PARALLEL STREAM ANALYSIS
-    // ==========================================
 
-    public static void task5ParallelStream() {
-
+        // TASK 5: PARALLEL STREAM ANALYSIS
         System.out.println("\n========== TASK 5: PARALLEL STREAM ANALYSIS ==========");
 
-        // Thread-safe course registration counter
-        ConcurrentHashMap<String, LongAdder> courseCounts =
-                new ConcurrentHashMap<>();
+        // Store course registration counts
+        ConcurrentHashMap<String, Long> courseCounts = new ConcurrentHashMap<>();
 
-        // Process registration records using Parallel Stream
+        // Process student registrations using Parallel Stream
         studentCourseMap.entrySet()
                 .parallelStream()
                 .forEach(entry -> {
 
                     String course = entry.getValue();
 
-                    courseCounts.computeIfAbsent(
-                            course,
-                            key -> new LongAdder()
-                    ).increment();
+                    // Count students for each course
+                    courseCounts.merge(course, 1L, Long::sum);
 
                     // Display thread names
                     System.out.println(
@@ -318,37 +236,36 @@ public class CourseRegistrationSystem {
         // Display number of students per course
         System.out.println("\nStudents Registered for Each Course:");
 
-        courseCounts.forEach((course, count) ->
-                System.out.println(
-                        course + " = " + count.sum() + " students"
-                )
-        );
+        for (Map.Entry<String, Long> entry : courseCounts.entrySet()) {
 
-        // Identify most popular course
-        Map.Entry<String, LongAdder> mostPopular =
-                courseCounts.entrySet()
-                        .stream()
-                        .max(Comparator.comparingLong(
-                                entry -> entry.getValue().sum()
-                        ))
-                        .orElse(null);
-
-        if (mostPopular != null) {
-
-            System.out.println("\nMost Popular Course: "
-                    + mostPopular.getKey());
-
-            System.out.println("Total Students: "
-                    + mostPopular.getValue().sum());
+            System.out.println(entry.getKey() + " = " + entry.getValue() + " students");
         }
 
-        // Count total registrations using parallelStream and filter
+        // Identify the most popular course
+        String mostPopularCourse = "";
+        long highestCount = 0;
+
+        for (Map.Entry<String, Long> entry : courseCounts.entrySet()) {
+
+            if (entry.getValue() > highestCount) {
+
+                highestCount = entry.getValue();
+                mostPopularCourse = entry.getKey();
+            }
+        }
+
+        System.out.println("\nMost Popular Course: " + mostPopularCourse);
+
+        System.out.println("Total Students: " + highestCount);
+
+        // Count total registrations using Parallel Stream
         long total = studentCourseMap.values()
                 .parallelStream()
-                .filter(Objects::nonNull)
+                .filter(course -> course != null)
                 .count();
 
-        System.out.println("\nTotal Registrations Analysed: "
-                + total);
+        System.out.println("\nTotal Registrations Analysed: " + total);
+
+        System.out.println("\n========== PROGRAM COMPLETED ==========");
     }
 }
